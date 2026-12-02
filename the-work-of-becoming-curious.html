@@ -63,10 +63,13 @@
       letter-spacing: 2px;
       text-transform: uppercase;
       white-space: nowrap;
+      display: flex;
+      align-items: baseline;
+      line-height: 11px;
     }
     .nav {
       display: flex;
-      align-items: center;
+      align-items: baseline;
       justify-content: flex-end;
       gap: 24px;
     }
@@ -76,6 +79,7 @@
       letter-spacing: 1.5px;
       text-transform: uppercase;
       font-weight: 500;
+      line-height: 11px;
       transition: color 0.2s ease;
     }
     .nav a:hover, .nav a[aria-current="page"] { color: var(--accent); }
@@ -253,6 +257,7 @@
       }
       .nav {
         width: 100%;
+        align-items: center;
         justify-content: space-between;
         gap: 8px;
       }
