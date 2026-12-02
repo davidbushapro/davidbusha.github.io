@@ -247,19 +247,6 @@
     }
     .bottom-nav a { color: var(--accent); }
     .bottom-nav a:hover { color: var(--fg); }
-    footer {
-      width: min(var(--content), 100%);
-      margin: 0 auto;
-      padding: 22px 40px 30px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      justify-content: space-between;
-      gap: 18px;
-      color: var(--muted);
-      font-size: 9px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
 
     @media (min-width: 1500px) {
       .site-header { height: 132px; }
@@ -281,7 +268,6 @@
       h1 { font-size: clamp(29px, 8vw, 39px); }
       .subtitle { font-size: 13px; }
       .article-body { font-size: 13px; }
-      footer { padding-right: 24px; padding-left: 24px; flex-direction: column; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -345,16 +331,9 @@
         <p>Perhaps that is enough of a direction for now: to keep asking better questions, and to follow them a little further than I did yesterday.</p>
 
         <div class="end-note">End of essay</div>
-        <div class="bottom-nav">
-        </div>
       </div>
     </article>
   </main>
-
-  <footer>
-    <span>© <span id="year"></span> David Busha</span>
-    <span>All Rights Reserved.</span>
-  </footer>
 
   <script>
     const progress = document.getElementById('readingProgress');
@@ -393,7 +372,6 @@
       }
     });
 
-    document.getElementById('year').textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
