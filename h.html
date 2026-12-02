@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="description" content="Essays and thoughts by David Busha.">
+  <title>Essay — David Busha</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #090909;
+      --fg: #d7d7d7;
+      --muted: #858585;
+      --dim: #5e5e5e;
+      --line: #222;
+      --soft: #111;
+      --accent: #c9c9c2;
+      --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      --content: 810px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--mono);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .site-header {
+      width: min(var(--content), calc(100% - 48px));
+      height: 120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      flex: 0 0 auto;
+      color: #dedede;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      white-space: nowrap;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: clamp(15px, 2.1vw, 29px);
+    }
+    .nav a {
+      color: #686868;
+      font-size: 11px;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    .nav a:hover, .nav a[aria-current="page"] { color: #dedede; }
+
+    .reading-progress {
+      position: fixed;
+      z-index: 5;
+      left: 0;
+      top: 0;
+      height: 1px;
+      width: 0;
+      background: #c7c7bd;
+      box-shadow: 0 0 9px #aaa8;
+    }
+
+    main {
+      width: min(var(--content), calc(100% - 48px));
+      margin: 72px auto 110px;
+    }
+    .back {
+      display: inline-block;
+      margin-bottom: 57px;
+      color: var(--dim);
+      font-size: 10px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .back:hover { color: var(--fg); }
+    .kicker {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+      color: #888;
+      font-size: 10px;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .kicker::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: #777;
+    }
+    h1 {
+      max-width: 760px;
+      margin: 0;
+      color: #e0e0e0;
+      font-size: clamp(30px, 4.1vw, 43px);
+      line-height: 1.24;
+      font-weight: 500;
+      letter-spacing: -.055em;
+    }
+    .subtitle {
+      max-width: 700px;
+      margin: 20px 0 28px;
+      color: #858585;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 11px 18px;
+      padding: 0 0 24px;
+      border-bottom: 1px solid var(--line);
+      color: #626262;
+      font-size: 10px;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .meta .spacer { flex: 1; }
+    .meta button {
+      border: 0;
+      padding: 0;
+      background: transparent;
+      color: #777;
+      font: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      cursor: pointer;
+    }
+    .meta button:hover { color: #ddd; }
+
+    .article-body {
+      padding-top: 34px;
+      color: #b5b5b5;
+      font-size: 14px;
+      line-height: 1.95;
+    }
+    .article-body p { margin: 0 0 26px; }
+    .article-body h2 {
+      margin: 54px 0 18px;
+      color: #d6d6d6;
+      font-size: 19px;
+      line-height: 1.5;
+      font-weight: 600;
+      letter-spacing: -.025em;
+      scroll-margin-top: 35px;
+    }
+    .article-body a {
+      color: #d0d0c8;
+      text-decoration: underline;
+      text-decoration-color: #555;
+      text-underline-offset: 4px;
+    }
+    .article-body blockquote {
+      margin: 43px 0;
+      padding: 3px 0 3px 22px;
+      border-left: 1px solid #777;
+      color: #d0d0d0;
+      font-size: 16px;
+      line-height: 1.85;
+    }
+    .article-body blockquote cite {
+      display: block;
+      margin-top: 12px;
+      color: #686868;
+      font-size: 9px;
+      font-style: normal;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .section-index {
+      color: #686868;
+      font-size: 10px;
+      letter-spacing: .13em;
+      margin-right: 9px;
+    }
+    .end-note {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin: 55px 0 26px;
+      color: #5f5f5f;
+      font-size: 9px;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+    }
+    .end-note::before, .end-note::after {
+      content: "";
+      height: 1px;
+      flex: 1;
+      background: var(--line);
+    }
+    .bottom-nav {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      color: #777;
+      font-size: 10px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+    .bottom-nav a { color: #c8c8c8; }
+    .bottom-nav a:hover { color: white; }
+    footer {
+      width: min(var(--content), calc(100% - 48px));
+      margin: 0 auto;
+      padding: 22px 0 30px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      color: #505050;
+      font-size: 9px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 1500px) {
+      .site-header { height: 132px; }
+      main { margin-top: 78px; }
+    }
+    @media (max-width: 700px) {
+      .site-header {
+        height: auto;
+        min-height: 100px;
+        padding: 26px 0;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 22px;
+      }
+      .nav { width: 100%; justify-content: space-between; gap: 10px; }
+      .nav a { font-size: 9px; letter-spacing: .1em; }
+      main { margin-top: 48px; }
+      .back { margin-bottom: 45px; }
+      h1 { font-size: clamp(29px, 8vw, 39px); }
+      .subtitle { font-size: 13px; }
+      .article-body { font-size: 13px; }
+      footer { flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="/">DAVID BUSHA</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="/">Home</a>
+      <a href="/pursuits">Pursuits</a>
+      <a href="/systems">Systems</a>
+      <a href="/essays" aria-current="page">Essays</a>
+      <a href="/research">Research</a>
+    </nav>
+  </header>
+
+  <main>
+    <a class="back" href="/essays">← &nbsp; Back to essays</a>
+
+    <article>
+      <header>
+        <div class="kicker">Essay &nbsp; / &nbsp; 001</div>
+        <!-- Replace this sample title and description with your essay's details. -->
+        <h1>The work of becoming curious</h1>
+        <p class="subtitle">On learning to follow a question beyond the point where the answer stops being obvious.</p>
+        <div class="meta">
+          <span>December 02, 2026</span>
+          <span>Essay</span>
+          <span id="readingTime">4 min read</span>
+          <span class="spacer"></span>
+          <button id="shareButton" type="button">Share ↗</button>
+        </div>
+      </header>
+
+      <div class="article-body" id="articleBody">
+        <!-- Sample copy: replace with your own essay. -->
+        <p>There is a particular kind of question that refuses to leave you alone. It follows you out of the classroom, appears in the margins of a notebook, and returns when the rest of the day has gone quiet. At first, you pursue it because you want an answer. Eventually, you realise the pursuit is changing the way you see everything around it.</p>
+
+        <p>I have become interested in the space between knowing that something works and understanding why it works. It is an uncomfortable place to stay. The easy explanation is rarely the complete one, and the next useful step is not always clear. But that uncertainty is often where the most interesting work begins.</p>
+
+        <h2 id="question"><span class="section-index">01 /</span> The question behind the question</h2>
+        <p>Learning can become a process of collecting conclusions: a definition here, a formula there, a result to remember for later. There is value in that foundation. Yet a fact becomes more useful when you can connect it to another fact, test where it holds, and recognise where it breaks down.</p>
+
+        <blockquote>
+          Curiosity is not having an endless supply of answers. It is being willing to stay with a worthwhile question.
+          <cite>— A note to self</cite>
+        </blockquote>
+
+        <p>That changes how I approach unfamiliar subjects. Instead of treating confusion as a signal to stop, I try to treat it as information: which assumption did I make, what have I not understood, and what would I need to find out next?</p>
+
+        <h2 id="looking-ahead"><span class="section-index">02 /</span> Looking ahead</h2>
+        <p>I do not think every question needs to become a project, or every interest needs to produce something impressive. Some ideas are worth exploring simply because they make the world a little less opaque. Others may eventually become something useful to someone else.</p>
+
+        <p>The point, for me, is to keep the process honest: read carefully, make things, revise what does not work, and be clear about what remains uncertain. The work is rarely as tidy as the finished explanation makes it appear.</p>
+
+        <p>Perhaps that is enough of a direction for now: to keep asking better questions, and to follow them a little further than I did yesterday.</p>
+
+        <div class="end-note">End of essay</div>
+        <div class="bottom-nav">
+          <span>Filed under · Learning</span>
+          <a href="/essays">← &nbsp; All essays</a>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <span>© <span id="year"></span> David Busha</span>
+    <span>Made slowly. Revised often.</span>
+  </footer>
+
+  <script>
+    const progress = document.getElementById('readingProgress');
+    function updateProgress() {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = `${max > 0 ? (window.scrollY / max) * 100 : 0}%`;
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    window.addEventListener('resize', updateProgress);
+    updateProgress();
+
+    const text = document.getElementById('articleBody').innerText;
+    const words = text.trim().split(/\s+/).filter(Boolean).length;
+    document.getElementById('readingTime').textContent =
+      `${Math.max(1, Math.ceil(words / 220))} min read`;
+
+    document.getElementById('shareButton').addEventListener('click', async () => {
+      const data = {
+        title: document.title,
+        text: document.querySelector('h1').innerText,
+        url: window.location.href
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(data);
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(data.url);
+          const button = document.getElementById('shareButton');
+          button.textContent = 'Link copied ✓';
+          setTimeout(() => button.textContent = 'Share ↗', 1800);
+        } else {
+          window.prompt('Copy this link:', data.url);
+        }
+      } catch (error) {
+        if (error.name !== 'AbortError') console.error(error);
+      }
+    });
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
