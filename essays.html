@@ -317,8 +317,42 @@
                         <summary class="dropdown-summary">What I want to write about</summary>
                         <div class="dropdown-content">
                             <p>
-                                I want to write about the ideas I keep circling back to: how people build better systems for learning and work, how attention and digital environments shape behavior, and how curiosity becomes a habit rather than a passing mood.
-                            </p>
+                                
+Low-Resource Languages and the Future of Machine Intelligence
+
+If you measure artificial intelligence by how well it writes Python or summarizes an English legal brief, the future looks almost solved. If you measure it by how well it understands a conversation in Amharic, Tigrinya, or Yoruba, you run into a very different reality.
+Today’s frontier models are remarkably fluent in a tiny fraction of the world’s 7,000+ languages. For the rest—often labeled "low-resource languages"—machine intelligence still stumbles over basic grammar, hallucinates cultural context, and charges a hidden computational tax just to process a single sentence.
+This gap isn’t just an inconvenience for non-English speakers. It is one of the most revealing bottlenecks in modern computer science. Solving it won't just make AI fairer; it will force us to build better, more efficient models overall.
+
+The Hidden Tax of Tokenization
+
+Before a language model can "think" about a sentence, it has to break that sentence down into pieces called tokens. Most modern systems rely on statistical methods like Byte-Pair Encoding (BPE), which builds a vocabulary based on the most frequent character sequences in the training data.
+Because training corpora are overwhelmingly dominated by English and a handful of other high-resource languages, tokenizers are optimized for Latin scripts and analytical grammar. In English, a common word like understanding might be a single token. In a morphologically rich language like Amharic—which uses an abugida script (Ge'ez) and packs tense, subject, object, and negation into complex verb stems—a single word can fracture into four, five, or even eight separate tokens.
+This creates a compounding penalty:
+• Higher Latency and Cost: Because transformers scale quadratically with sequence length, a sentence in Amharic takes more compute and more time to process than the exact same thought expressed in English.
+• Shrinking Context Windows: A model with a 128k token context window effectively holds a fraction of the information when reading non-Latin scripts.
+• Broken Semantics: When a tokenizer slices through the middle of a morphological root, the model loses the structural clues that give the word its meaning.
+
+Why "More Data" Isn't the Whole Answer
+
+The standard instinct in deep learning is to throw more compute and more data at the problem. For high-resource languages, scaling laws worked wonders because the internet provided trillions of words of text.
+For low-resource languages, that data simply doesn't exist at web scale. Many languages have rich oral traditions, thriving local media, and deep literary histories, yet their digital footprint remains small. Scraping the public internet harder won't magically produce ten trillion words of digitized Tigrinya or Wolof.
+This constraint is actually a gift to researchers. When brute-force scaling hits a wall, you are forced to innovate on architecture and inductive bias. Instead of relying on sheer volume to memorize every grammatical variation, models need to learn structure—how roots inflect, how prefixes modify meaning, and how syntax operates under strict rules. In many ways, low-resource NLP pushes AI closer to how humans actually acquire language: by grasping underlying patterns from limited examples rather than memorizing every possible sentence on earth.
+
+Speech, Culture, and the Risk of Monoculture
+
+Text is only half the story. For millions of people, the primary interface with technology isn't a keyboard—it is voice. Building robust speech-to-text and text-to-speech systems for tonal and under-documented languages requires capturing dialects, code-switching, and acoustic nuances that standard datasets ignore.
+Beyond engineering, there is a deeper humanities question at stake. Language is not merely a transport layer for facts; it carries history, humor, metaphor, and worldview. When machine intelligence defaults to English—or translates local languages through an English-centric latent space—it subtly flattens cultural nuance. A model that only understands the world through Western web text will inevitably miss the idioms, social norms, and local knowledge that make communication human.
+
+Where We Go From Here
+
+The next leap in machine intelligence won't come solely from making big models slightly bigger. It will come from making intelligence adaptable, sample-efficient, and genuinely multilingual.
+That means rethinking tokenization from the ground up, investing in community-led data collection that respects local speakers, and designing architectures that understand morphology rather than fighting against it. For builders, linguists, and computer scientists working outside traditional defaults, low-resource languages aren't an edge case. They are the frontier.
+If you'd like to make any final tweaks before publishing, I can:
+• Expand a specific section (such as concrete Ge'ez tokenization examples or current NLP research breakthroughs)
+• Adjust the tone to sound more academic, conversational, or personal
+• Export this as a clean Markdown (.md) file ready for your site
+ </p>
                         </div>
                     </details>
 
