@@ -268,15 +268,6 @@
       html { scroll-behavior: auto; }
       * { transition-duration: .01ms !important; }
     }
-  @keyframes pageFadeUp {
-                from { opacity: 0; transform: translateY(8px); }
-                to { opacity: 1; transform: translateY(0); }
-            }
-
-            .page-wrapper {
-                width: 100%;
-                animation: pageFadeUp 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-            }
   </style>
 </head>
 <body>
@@ -287,10 +278,10 @@
       <div class="navdiv">
         <div class="text-logo">david busha</div>
         <ul>
-          <li><a href="/" class="active">home</a></li>
+          <li><a href="/">home</a></li>
           <li><a href="/pursuits">pursuits</a></li>
           <li><a href="/systems">systems</a></li>
-          <li><a href="/essays">essays</a></li>
+          <li><a href="/essays" class="active">essays</a></li>
           <li><a href="/research">research</a></li>
         </ul>
       </div>
