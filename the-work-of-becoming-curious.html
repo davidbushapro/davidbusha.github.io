@@ -45,66 +45,50 @@
       transition: background-color 0.25s ease, color 0.25s ease;
     }
     a { color: inherit; text-decoration: none; }
-    .site-header {
-      width: min(var(--content), 100%);
-      height: auto;
-      margin: 0 auto 120px;
+    .main-wrapper {
+      width: min(100%, 680px);
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
       padding: 60px 40px 0;
+    }
+    .navbar {
+      width: 100%;
+      margin-bottom: 120px;
+    }
+    .navdiv {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 28px;
+      width: 100%;
     }
-    .brand {
-      flex: 0 0 auto;
-      color: var(--accent);
+    .text-logo {
       font-size: 13px;
       font-weight: 600;
-      letter-spacing: 2px;
+      color: var(--accent);
       text-transform: uppercase;
-      white-space: nowrap;
-      display: flex;
-      align-items: baseline;
-      line-height: 11px;
+      letter-spacing: 2px;
     }
-    .navbar {
-                width: 100%;
-                margin-bottom: 120px;
-            }
+    .navbar ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      gap: 24px;
+    }
+    .navbar li a {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .navbar li a:hover,
+    .navbar li a.active {
+      color: var(--accent);
+    }
 
-            .navdiv {
-                display: flex;
-                align-items: center;
-                justify-content: space-between;
-                width: 100%;
-            }
-
-            .text-logo {
-                font-size: 13px;
-                font-weight: 600;
-                color: var(--text-strong);
-                text-transform: uppercase;
-                letter-spacing: 2px;
-            }
-
-            .navbar ul {
-                list-style: none;
-                display: flex;
-                gap: 24px;
-            }
-
-            .navbar li a {
-                color: var(--link);
-                font-size: 11px;
-                text-transform: uppercase;
-                letter-spacing: 1.5px;
-                font-weight: 500;
-                transition: color 0.2s ease;
-            }
-
-            .navbar li a:hover, .navbar li a.active {
-                color: var(--link-hover);
-            }
     .reading-progress {
       position: fixed;
       z-index: 5;
@@ -117,9 +101,9 @@
     }
 
     main {
-      width: min(var(--content), 100%);
-      margin: 0 auto 110px;
-      padding: 0 40px;
+      width: 100%;
+      margin: 0 0 110px;
+      padding: 0;
     }
     .back {
       display: inline-block;
@@ -249,41 +233,32 @@
       flex: 1;
       background: var(--line);
     }
-    .bottom-nav {
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      padding: 20px 0;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 10px;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-    }
-    .bottom-nav a { color: var(--accent); }
-    .bottom-nav a:hover { color: var(--fg); }
 
     @media (min-width: 1500px) {
       main { margin-bottom: 110px; }
     }
     @media (max-width: 600px) {
-      .site-header {
-        height: auto;
-        margin-bottom: 80px;
+      .main-wrapper {
         padding: 40px 24px 0;
-        align-items: flex-start;
+      }
+      .navdiv {
         flex-direction: column;
+        align-items: flex-start;
         gap: 24px;
       }
-      .nav {
+      .navbar {
+        margin-bottom: 80px;
+      }
+      .navbar ul {
         width: 100%;
-        align-items: center;
         justify-content: space-between;
         gap: 8px;
       }
-      .nav a { font-size: 10px; letter-spacing: 1px; }
-      main { margin-top: 0; padding: 0 24px; }
+      .navbar li a {
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+      main { margin-top: 0; }
       .back { margin-bottom: 45px; }
       h1 { font-size: clamp(29px, 8vw, 39px); }
       .subtitle { font-size: 13px; }
@@ -298,62 +273,66 @@
 <body>
   <div class="reading-progress" id="readingProgress" aria-hidden="true"></div>
 
-  <header class="site-header">
-    <a class="brand" href="/">david busha</a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="/" class="active">home</a>
-      <a href="/pursuits">pursuits</a>
-      <a href="/systems">systems</a>
-      <a href="/essays">essays</a>
-      <a href="/research">research</a>
-    </nav>
-  </header>
-
-  <main>
-    <a class="back" href="/essays">← &nbsp; Back to essays</a>
-
-    <article>
-      <header>
-        <div class="kicker">Essay &nbsp; / &nbsp; 001</div>
-        <!-- Replace this sample title and description with your essay's details. -->
-        <h1>The work of becoming curious</h1>
-        <p class="subtitle">On learning to follow a question beyond the point where the answer stops being obvious.</p>
-        <div class="meta">
-          <span>December 02, 2026</span>
-          <span>Essay</span>
-          <span id="readingTime">4 min read</span>
-          <span class="spacer"></span>
-          <button id="shareButton" type="button">Share ↗</button>
-        </div>
-      </header>
-
-      <div class="article-body" id="articleBody">
-        <!-- Sample copy: replace with your own essay. -->
-        <p>There is a particular kind of question that refuses to leave you alone. It follows you out of the classroom, appears in the margins of a notebook, and returns when the rest of the day has gone quiet. The question may begin as a loose thought, but it keeps taking shape until it asks for attention.</p>
-
-        <p>I have become interested in the space between knowing that something works and understanding why it works. It is an uncomfortable place to stay. The easy explanation is rarely the complete one, and the polished answer often hides more questions than it resolves.</p>
-
-        <h2 id="question"><span class="section-index">01 /</span> The question behind the question</h2>
-        <p>Learning can become a process of collecting conclusions: a definition here, a formula there, a result to remember for later. There is value in that foundation. Yet a fact becomes more useful when you ask what made it possible, what its limits are, and whether the same idea might apply somewhere else.</p>
-
-        <blockquote>
-          Curiosity is not having an endless supply of answers. It is being willing to stay with a worthwhile question.
-          <cite>— A note to self</cite>
-        </blockquote>
-
-        <p>That changes how I approach unfamiliar subjects. Instead of treating confusion as a signal to stop, I try to treat it as information: which assumption did I make, what have I not understood, and where is the next useful piece of evidence?</p>
-
-        <h2 id="looking-ahead"><span class="section-index">02 /</span> Looking ahead</h2>
-        <p>I do not think every question needs to become a project, or every interest needs to produce something impressive. Some ideas are worth exploring simply because they make the world a little more legible.</p>
-
-        <p>The point, for me, is to keep the process honest: read carefully, make things, revise what does not work, and be clear about what remains uncertain. The work is rarely as tidy as the finished explanation.</p>
-
-        <p>Perhaps that is enough of a direction for now: to keep asking better questions, and to follow them a little further than I did yesterday.</p>
-
-        <div class="end-note">End of essay</div>
+  <div class="main-wrapper">
+    <nav class="navbar">
+      <div class="navdiv">
+        <div class="text-logo">david busha</div>
+        <ul>
+          <li><a href="/" class="active">home</a></li>
+          <li><a href="/pursuits">pursuits</a></li>
+          <li><a href="/systems">systems</a></li>
+          <li><a href="/essays">essays</a></li>
+          <li><a href="/research">research</a></li>
+        </ul>
       </div>
-    </article>
-  </main>
+    </nav>
+
+    <main>
+      <a class="back" href="/essays">← &nbsp; Back to essays</a>
+
+      <article>
+        <header>
+          <div class="kicker">Essay &nbsp; / &nbsp; 001</div>
+          <!-- Replace this sample title and description with your essay's details. -->
+          <h1>The work of becoming curious</h1>
+          <p class="subtitle">On learning to follow a question beyond the point where the answer stops being obvious.</p>
+          <div class="meta">
+            <span>December 02, 2026</span>
+            <span>Essay</span>
+            <span id="readingTime">4 min read</span>
+            <span class="spacer"></span>
+            <button id="shareButton" type="button">Share ↗</button>
+          </div>
+        </header>
+
+        <div class="article-body" id="articleBody">
+          <!-- Sample copy: replace with your own essay. -->
+          <p>There is a particular kind of question that refuses to leave you alone. It follows you out of the classroom, appears in the margins of a notebook, and returns when the rest of the day [...]
+
+          <p>I have become interested in the space between knowing that something works and understanding why it works. It is an uncomfortable place to stay. The easy explanation is rarely the complete [...]
+
+          <h2 id="question"><span class="section-index">01 /</span> The question behind the question</h2>
+          <p>Learning can become a process of collecting conclusions: a definition here, a formula there, a result to remember for later. There is value in that foundation. Yet a fact becomes more useful [...]
+
+          <blockquote>
+            Curiosity is not having an endless supply of answers. It is being willing to stay with a worthwhile question.
+            <cite>— A note to self</cite>
+          </blockquote>
+
+          <p>That changes how I approach unfamiliar subjects. Instead of treating confusion as a signal to stop, I try to treat it as information: which assumption did I make, what have I not understood [...]
+
+          <h2 id="looking-ahead"><span class="section-index">02 /</span> Looking ahead</h2>
+          <p>I do not think every question needs to become a project, or every interest needs to produce something impressive. Some ideas are worth exploring simply because they make the world a little [...]
+
+          <p>The point, for me, is to keep the process honest: read carefully, make things, revise what does not work, and be clear about what remains uncertain. The work is rarely as tidy as the finished [...]
+
+          <p>Perhaps that is enough of a direction for now: to keep asking better questions, and to follow them a little further than I did yesterday.</p>
+
+          <div class="end-note">End of essay</div>
+        </div>
+      </article>
+    </main>
+  </div>
 
   <script>
     const progress = document.getElementById('readingProgress');
