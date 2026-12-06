@@ -268,19 +268,15 @@
       html { scroll-behavior: auto; }
       * { transition-duration: .01ms !important; }
     }
-    @keyframes cupSway {
-                0% {
-                    transform: rotate(0deg);
-                }
-                25% {
-                    transform: rotate(8deg);
-                }
-                75% {
-                    transform: rotate(-8deg);
-                }
-                100% {
-                    transform: rotate(0deg);
-                }
+  @keyframes pageFadeUp {
+                from { opacity: 0; transform: translateY(8px); }
+                to { opacity: 1; transform: translateY(0); }
+            }
+
+            .page-wrapper {
+                width: 100%;
+                animation: pageFadeUp 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            }
   </style>
 </head>
 <body>
